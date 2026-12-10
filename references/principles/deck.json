@@ -1,0 +1,745 @@
+{
+ "source": "deck.pdf",
+ "pages": [
+  {
+   "page": 1,
+   "background": "EAEAEA",
+   "background_luminance": 0.926,
+   "background_is_colour": false,
+   "whitespace": 0.748,
+   "accent_coverage": 0.0738,
+   "ink_coverage": 0.1785,
+   "accent_hue_families": 1,
+   "palette": [
+    [
+     "EAEAEA",
+     0.6917
+    ],
+    [
+     "121212",
+     0.1103
+    ],
+    [
+     "F6C636",
+     0.0699
+    ],
+    [
+     "EAEADE",
+     0.055
+    ],
+    [
+     "DEDED2",
+     0.0429
+    ],
+    [
+     "A2A296",
+     0.0078
+    ],
+    [
+     "D2D2C6",
+     0.0051
+    ],
+    [
+     "665A5A",
+     0.0033
+    ]
+   ],
+   "centre_of_mass": [
+    0.417,
+    0.446
+   ],
+   "lr_balance": 0.674,
+   "tb_balance": 0.651,
+   "type": {
+    "words": 26,
+    "body_size_pt": 15.0,
+    "display_size_pt": 161.5,
+    "scale_ratio": 10.77,
+    "distinct_sizes": 5,
+    "families": [
+     "HankenGrotesk",
+     "PixelifySans"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 5,
+    "shared_axes": 3,
+    "lines_on_shared_axes": 0.78,
+    "margins": {
+     "left": 0.038,
+     "right": 0.034,
+     "top": 0.083,
+     "bottom": 0.153
+    },
+    "text_area": 0.366
+   }
+  },
+  {
+   "page": 2,
+   "background": "EAEAEA",
+   "background_luminance": 0.925,
+   "background_is_colour": false,
+   "whitespace": 0.596,
+   "accent_coverage": 0.0813,
+   "ink_coverage": 0.3229,
+   "accent_hue_families": 1,
+   "palette": [
+    [
+     "EAEAEA",
+     0.5418
+    ],
+    [
+     "102102102",
+     0.2206
+    ],
+    [
+     "F6C636",
+     0.0766
+    ],
+    [
+     "EAEADE",
+     0.0514
+    ],
+    [
+     "121212",
+     0.0463
+    ],
+    [
+     "DEDED2",
+     0.025
+    ],
+    [
+     "A2A296",
+     0.0057
+    ],
+    [
+     "665A5A",
+     0.0026
+    ]
+   ],
+   "centre_of_mass": [
+    0.655,
+    0.499
+   ],
+   "lr_balance": 0.156,
+   "tb_balance": 0.501,
+   "type": {
+    "words": 119,
+    "body_size_pt": 14.0,
+    "display_size_pt": 63.0,
+    "scale_ratio": 4.5,
+    "distinct_sizes": 8,
+    "families": [
+     "HankenGrotesk",
+     "PatrickHand",
+     "PixelifySans"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 7,
+    "shared_axes": 3,
+    "lines_on_shared_axes": 0.84,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.067,
+     "bottom": 0.045
+    },
+    "text_area": 0.141
+   }
+  },
+  {
+   "page": 3,
+   "background": "EAEAEA",
+   "background_luminance": 0.926,
+   "background_is_colour": false,
+   "whitespace": 0.847,
+   "accent_coverage": 0.0292,
+   "ink_coverage": 0.1241,
+   "accent_hue_families": 1,
+   "palette": [
+    [
+     "EAEAEA",
+     0.7786
+    ],
+    [
+     "EAEADE",
+     0.066
+    ],
+    [
+     "121212",
+     0.0498
+    ],
+    [
+     "DEDED2",
+     0.0424
+    ],
+    [
+     "F6C636",
+     0.0264
+    ],
+    [
+     "D2D2C6",
+     0.0064
+    ],
+    [
+     "A2A296",
+     0.0053
+    ],
+    [
+     "665A5A",
+     0.0035
+    ]
+   ],
+   "centre_of_mass": [
+    0.394,
+    0.538
+   ],
+   "lr_balance": 0.662,
+   "tb_balance": 0.423,
+   "type": {
+    "words": 83,
+    "body_size_pt": 14.0,
+    "display_size_pt": 97.5,
+    "scale_ratio": 6.96,
+    "distinct_sizes": 6,
+    "families": [
+     "HankenGrotesk",
+     "PatrickHand",
+     "PixelifySans"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 4,
+    "shared_axes": 2,
+    "lines_on_shared_axes": 0.87,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.067,
+     "bottom": 0.045
+    },
+    "text_area": 0.211
+   }
+  },
+  {
+   "page": 4,
+   "background": "EAEAEA",
+   "background_luminance": 0.926,
+   "background_is_colour": false,
+   "whitespace": 0.782,
+   "accent_coverage": 0.0187,
+   "ink_coverage": 0.1991,
+   "accent_hue_families": 1,
+   "palette": [
+    [
+     "EAEAEA",
+     0.7163
+    ],
+    [
+     "121212",
+     0.067
+    ],
+    [
+     "EAEADE",
+     0.0636
+    ],
+    [
+     "102102102",
+     0.0606
+    ],
+    [
+     "DEDED2",
+     0.0351
+    ],
+    [
+     "F6C636",
+     0.0175
+    ],
+    [
+     "A2A296",
+     0.0057
+    ],
+    [
+     "665A5A",
+     0.0035
+    ]
+   ],
+   "centre_of_mass": [
+    0.586,
+    0.51
+   ],
+   "lr_balance": 0.298,
+   "tb_balance": 0.498,
+   "type": {
+    "words": 105,
+    "body_size_pt": 14.0,
+    "display_size_pt": 63.0,
+    "scale_ratio": 4.5,
+    "distinct_sizes": 6,
+    "families": [
+     "HankenGrotesk",
+     "PatrickHand",
+     "PixelifySans"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 9,
+    "shared_axes": 6,
+    "lines_on_shared_axes": 0.88,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.067,
+     "bottom": 0.045
+    },
+    "text_area": 0.149
+   }
+  },
+  {
+   "page": 5,
+   "background": "EAEAEA",
+   "background_luminance": 0.926,
+   "background_is_colour": false,
+   "whitespace": 0.733,
+   "accent_coverage": 0.0216,
+   "ink_coverage": 0.245,
+   "accent_hue_families": 1,
+   "palette": [
+    [
+     "EAEAEA",
+     0.6714
+    ],
+    [
+     "102102102",
+     0.0713
+    ],
+    [
+     "EAEADE",
+     0.0584
+    ],
+    [
+     "121212",
+     0.0557
+    ],
+    [
+     "DEDED2",
+     0.034
+    ],
+    [
+     "EAEAC6",
+     0.0305
+    ],
+    [
+     "F6C636",
+     0.0206
+    ],
+    [
+     "A2A296",
+     0.0062
+    ]
+   ],
+   "centre_of_mass": [
+    0.592,
+    0.507
+   ],
+   "lr_balance": 0.292,
+   "tb_balance": 0.457,
+   "type": {
+    "words": 132,
+    "body_size_pt": 13.5,
+    "display_size_pt": 60.0,
+    "scale_ratio": 4.44,
+    "distinct_sizes": 7,
+    "families": [
+     "HankenGrotesk",
+     "PatrickHand",
+     "PixelifySans"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 12,
+    "shared_axes": 7,
+    "lines_on_shared_axes": 0.84,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.067,
+     "bottom": 0.045
+    },
+    "text_area": 0.135
+   }
+  },
+  {
+   "page": 6,
+   "background": "EAEAEA",
+   "background_luminance": 0.926,
+   "background_is_colour": false,
+   "whitespace": 0.663,
+   "accent_coverage": 0.0388,
+   "ink_coverage": 0.2984,
+   "accent_hue_families": 1,
+   "palette": [
+    [
+     "EAEAEA",
+     0.6078
+    ],
+    [
+     "102102102",
+     0.1575
+    ],
+    [
+     "121212",
+     0.0755
+    ],
+    [
+     "EAEADE",
+     0.0519
+    ],
+    [
+     "F6C636",
+     0.0374
+    ],
+    [
+     "DEDED2",
+     0.0298
+    ],
+    [
+     "A2A296",
+     0.0049
+    ],
+    [
+     "D2D2C6",
+     0.0026
+    ]
+   ],
+   "centre_of_mass": [
+    0.506,
+    0.584
+   ],
+   "lr_balance": 0.5,
+   "tb_balance": 0.323,
+   "type": {
+    "words": 115,
+    "body_size_pt": 15.5,
+    "display_size_pt": 63.0,
+    "scale_ratio": 4.06,
+    "distinct_sizes": 6,
+    "families": [
+     "HankenGrotesk",
+     "PatrickHand",
+     "PixelifySans"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 6,
+    "shared_axes": 3,
+    "lines_on_shared_axes": 0.79,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.067,
+     "bottom": 0.045
+    },
+    "text_area": 0.143
+   }
+  },
+  {
+   "page": 7,
+   "background": "EAEAEA",
+   "background_luminance": 0.926,
+   "background_is_colour": false,
+   "whitespace": 0.533,
+   "accent_coverage": 0.0436,
+   "ink_coverage": 0.4232,
+   "accent_hue_families": 1,
+   "palette": [
+    [
+     "EAEAEA",
+     0.4875
+    ],
+    [
+     "102102102",
+     0.308
+    ],
+    [
+     "121212",
+     0.0513
+    ],
+    [
+     "F6C636",
+     0.0417
+    ],
+    [
+     "EAEADE",
+     0.0412
+    ],
+    [
+     "DEDED2",
+     0.0256
+    ],
+    [
+     "A2A296",
+     0.004
+    ],
+    [
+     "AEAEAE",
+     0.0034
+    ]
+   ],
+   "centre_of_mass": [
+    0.504,
+    0.562
+   ],
+   "lr_balance": 0.497,
+   "tb_balance": 0.359,
+   "type": {
+    "words": 123,
+    "body_size_pt": 12.5,
+    "display_size_pt": 62.5,
+    "scale_ratio": 5.0,
+    "distinct_sizes": 7,
+    "families": [
+     "HankenGrotesk",
+     "PatrickHand",
+     "PixelifySans"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 7,
+    "shared_axes": 5,
+    "lines_on_shared_axes": 0.92,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.067,
+     "bottom": 0.045
+    },
+    "text_area": 0.154
+   }
+  },
+  {
+   "page": 8,
+   "background": "EAEAEA",
+   "background_luminance": 0.926,
+   "background_is_colour": false,
+   "whitespace": 0.858,
+   "accent_coverage": 0.0034,
+   "ink_coverage": 0.1383,
+   "accent_hue_families": 1,
+   "palette": [
+    [
+     "EAEAEA",
+     0.7894
+    ],
+    [
+     "EAEADE",
+     0.0672
+    ],
+    [
+     "121212",
+     0.0646
+    ],
+    [
+     "DEDED2",
+     0.0433
+    ],
+    [
+     "A2A296",
+     0.0054
+    ],
+    [
+     "D2D2C6",
+     0.0053
+    ],
+    [
+     "665A5A",
+     0.0052
+    ],
+    [
+     "F6C636",
+     0.0028
+    ]
+   ],
+   "centre_of_mass": [
+    0.465,
+    0.477
+   ],
+   "lr_balance": 0.55,
+   "tb_balance": 0.529,
+   "type": {
+    "words": 73,
+    "body_size_pt": 14.0,
+    "display_size_pt": 108.5,
+    "scale_ratio": 7.75,
+    "distinct_sizes": 6,
+    "families": [
+     "HankenGrotesk",
+     "PatrickHand",
+     "PixelifySans"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 5,
+    "shared_axes": 3,
+    "lines_on_shared_axes": 0.88,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.067,
+     "bottom": 0.045
+    },
+    "text_area": 0.23
+   }
+  },
+  {
+   "page": 9,
+   "background": "EAEAEA",
+   "background_luminance": 0.926,
+   "background_is_colour": false,
+   "whitespace": 0.673,
+   "accent_coverage": 0.1364,
+   "ink_coverage": 0.191,
+   "accent_hue_families": 1,
+   "palette": [
+    [
+     "EAEAEA",
+     0.6278
+    ],
+    [
+     "121212",
+     0.1365
+    ],
+    [
+     "F6C636",
+     0.1337
+    ],
+    [
+     "EAEADE",
+     0.044
+    ],
+    [
+     "DEDED2",
+     0.04
+    ],
+    [
+     "D2D2C6",
+     0.004
+    ],
+    [
+     "D2AE2A",
+     0.0019
+    ],
+    [
+     "A2A296",
+     0.0019
+    ]
+   ],
+   "centre_of_mass": [
+    0.403,
+    0.376
+   ],
+   "lr_balance": 0.663,
+   "tb_balance": 0.758,
+   "type": {
+    "words": 20,
+    "body_size_pt": 15.0,
+    "display_size_pt": 247.0,
+    "scale_ratio": 16.47,
+    "distinct_sizes": 5,
+    "families": [
+     "HankenGrotesk",
+     "PixelifySans"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 5,
+    "shared_axes": 2,
+    "lines_on_shared_axes": 0.62,
+    "margins": {
+     "left": 0.038,
+     "right": 0.049,
+     "top": -0.045,
+     "bottom": 0.056
+    },
+    "text_area": 0.48
+   }
+  }
+ ],
+ "summary": {
+  "pages": 9,
+  "whitespace": [
+   0.533,
+   0.733,
+   0.858
+  ],
+  "accent_coverage": [
+   0.003,
+   0.039,
+   0.136
+  ],
+  "ink_coverage": [
+   0.124,
+   0.199,
+   0.423
+  ],
+  "background": "EAEAEA",
+  "background_is_colour": false,
+  "accent_hue_families": [
+   1,
+   1,
+   1
+  ],
+  "lr_balance": [
+   0.156,
+   0.5,
+   0.674
+  ],
+  "scale_ratio": [
+   4.06,
+   5.0,
+   16.47
+  ],
+  "distinct_sizes": [
+   5,
+   6,
+   8
+  ],
+  "families": [
+   "HankenGrotesk",
+   "PatrickHand",
+   "PixelifySans"
+  ],
+  "display_uppercase_share": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "words": [
+   20,
+   105,
+   132
+  ],
+  "alignment_axes": [
+   4,
+   6,
+   12
+  ],
+  "lines_on_shared_axes": [
+   0.62,
+   0.84,
+   0.92
+  ],
+  "margin_left": [
+   0.038,
+   0.049,
+   0.049
+  ],
+  "margin_top": [
+   -0.045,
+   0.067,
+   0.083
+  ],
+  "margin_bottom": [
+   0.045,
+   0.045,
+   0.153
+  ],
+  "text_area": [
+   0.135,
+   0.154,
+   0.48
+  ]
+ }
+}

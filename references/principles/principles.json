@@ -1,0 +1,211 @@
+{
+ "invariants": {
+  "whitespace": {
+   "range": [
+    0.515,
+    0.881
+   ],
+   "medians": [
+    0.733,
+    0.769
+   ]
+  },
+  "ink_coverage": {
+   "range": [
+    0.094,
+    0.423
+   ],
+   "medians": [
+    0.199,
+    0.194
+   ]
+  },
+  "scale_ratio": {
+   "range": [
+    4.0,
+    17.0
+   ],
+   "medians": [
+    5.0,
+    6.32
+   ]
+  },
+  "distinct_sizes": {
+   "range": [
+    5,
+    8
+   ],
+   "medians": [
+    6,
+    6
+   ]
+  },
+  "words": {
+   "range": [
+    20,
+    222
+   ],
+   "medians": [
+    105,
+    115
+   ]
+  },
+  "alignment_axes": {
+   "range": [
+    4,
+    14
+   ],
+   "medians": [
+    6,
+    6
+   ]
+  },
+  "lines_on_shared_axes": {
+   "range": [
+    0.5,
+    0.92
+   ],
+   "medians": [
+    0.84,
+    0.84
+   ]
+  },
+  "margin_left": {
+   "range": [
+    0.038,
+    0.049
+   ],
+   "medians": [
+    0.049,
+    0.049
+   ]
+  },
+  "margin_top": {
+   "range": [
+    -0.045,
+    0.083
+   ],
+   "medians": [
+    0.067,
+    0.069
+   ]
+  },
+  "margin_bottom": {
+   "range": [
+    0.045,
+    0.153
+   ],
+   "medians": [
+    0.045,
+    0.056
+   ]
+  },
+  "text_area": {
+   "range": [
+    0.135,
+    0.48
+   ],
+   "medians": [
+    0.154,
+    0.214
+   ]
+  },
+  "lr_balance": {
+   "range": [
+    0.156,
+    0.861
+   ],
+   "medians": [
+    0.5,
+    0.555
+   ]
+  },
+  "display_uppercase_share": {
+   "range": [
+    1.0,
+    1.0
+   ],
+   "medians": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "variables": {
+  "accent_coverage": {
+   "range": [
+    0.003,
+    0.136
+   ],
+   "medians": [
+    0.039,
+    0.057
+   ]
+  },
+  "accent_hue_families": {
+   "range": [
+    1,
+    2
+   ],
+   "medians": [
+    1,
+    2
+   ]
+  },
+  "background": {
+   "values": [
+    "EAEAEA",
+    "2A42D2"
+   ]
+  },
+  "families": {
+   "values": [
+    [
+     "HankenGrotesk",
+     "PatrickHand",
+     "PixelifySans"
+    ],
+    [
+     "BigShouldersDisplay",
+     "Caveat",
+     "FamiljenGrotesk"
+    ]
+   ]
+  }
+ },
+ "qa_bands": {
+  "whitespace_min": 0.43,
+  "accent_coverage_max": 0.17,
+  "scale_ratio_min": 3.4,
+  "distinct_sizes_max": 10,
+  "words_per_page_max": 355,
+  "alignment_axes_max": 17,
+  "margin_min": 0.042,
+  "reference_families": [
+   "BigShouldersDisplay",
+   "Caveat",
+   "FamiljenGrotesk",
+   "HankenGrotesk",
+   "PatrickHand",
+   "PixelifySans"
+  ],
+  "reference_backgrounds": [
+   "EAEAEA",
+   "2A42D2"
+  ],
+  "reference_palettes": [
+   [
+    "EAEAEA",
+    "121212",
+    "F6C636",
+    "EAEADE"
+   ],
+   [
+    "2A42D2",
+    "F6F6EA",
+    "727ED2",
+    "425AD2"
+   ]
+  ]
+ }
+}

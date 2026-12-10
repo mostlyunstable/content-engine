@@ -1,0 +1,114 @@
+{
+ "id": "forge-technical-journalism",
+ "archetype": "technical-journalism",
+ "format": "screen",
+ "concept": "A long-read in a serious technology magazine: serif headlines, sans body, numbered evidence, pull quotes.",
+ "personality": [
+  "critical",
+  "honest",
+  "investigative",
+  "technical"
+ ],
+ "palette": {
+  "bg": "F9F2EB",
+  "ink": "1A1510",
+  "raised": "FDF9F6",
+  "muted": "68625C",
+  "rule": "BCB6B1",
+  "accent": "0E8FA6",
+  "accent_text": "147689",
+  "secondary": "278461",
+  "tint": "D2EDF4",
+  "ramp": [
+   "B4F0FF",
+   "54D1EB",
+   "1AAAC3",
+   "0B8297",
+   "045D6C",
+   "003A44"
+  ],
+  "on_accent": "111111"
+ },
+ "fonts": {
+  "display": "Lora",
+  "display_italic": "Lora Italic",
+  "text": "Fira Sans",
+  "text_medium": "Fira Sans Medium",
+  "text_strong": "Fira Sans SemiBold",
+  "text_italic": "Fira Sans Italic",
+  "mono": "JetBrains Mono Medium",
+  "mono_regular": "JetBrains Mono"
+ },
+ "pairing": "contemporary-serif display + humanist text + mono labels",
+ "case": "sentence",
+ "tracking": -0.02,
+ "type": {
+  "base": 24.0,
+  "ratio": 1.414,
+  "baseline": 18,
+  "pitch": 36,
+  "sizes": {
+   "micro": 15.8,
+   "caption": 20.2,
+   "body": 24.0,
+   "lead": 31.1,
+   "h3": 33.9,
+   "h2": 72.7,
+   "statement": 102.8,
+   "display": 155.8
+  },
+  "pitches": {
+   "micro": 18,
+   "caption": 36,
+   "body": 36,
+   "lead": 36,
+   "h3": 36,
+   "h2": 72,
+   "statement": 108,
+   "display": 162
+  }
+ },
+ "grid": {
+  "w": 1920,
+  "h": 1080,
+  "margin": 144,
+  "top": 72,
+  "bottom": 72,
+  "cols": 12,
+  "gutter": 36,
+  "col_w": 103.0,
+  "baseline": 18,
+  "spacing": [
+   18,
+   36,
+   54,
+   72,
+   108,
+   144,
+   216
+  ]
+ },
+ "graphic": {
+  "rules": "double",
+  "frame": "plain",
+  "markers": "evidence",
+  "texture": null,
+  "corner": 0
+ },
+ "diagram": {
+  "card": "spec",
+  "connector": "hairline",
+  "node_fill": "paper"
+ },
+ "highlight": "italic",
+ "image": "inset with a thin keyline and a numbered caption",
+ "layout_principles": [
+  "standfirst under every headline",
+  "two-column body with margin notes",
+  "pull quotes break the grid",
+  "figures numbered and captioned"
+ ],
+ "affinity_score": 4,
+ "originality": [],
+ "palette_note": "accent hue shifted -36deg to clear a reference or sibling echo"
+}

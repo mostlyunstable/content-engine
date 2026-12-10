@@ -1,0 +1,14 @@
+== A. As shipped: CLI/dashboard never call set_tools_base_dir -> base dir is None
+  read_file          -> Error executing tool read_file: File operations are disabled: no project directory has been set.
+  run_shell_command  -> Error: File operations are disabled: no project directory has been set.
+  learn_rule         -> Error: Cannot learn rules — no project directory is set.
+  run_python_code    -> python ran as root in /home/claude/forge-audit
+== B. Command policy with a project root (as in tests/eval harness)
+  ls -la                   ALLOWED
+  cat ../../etc/passwd     BLOCKED: Argument '../../etc/passwd' resolves outside the allowed project direc
+  find . -exec rm {} ;     BLOCKED: Flag '-exec' is not allowed for executable 'find'.
+  git -C / status          BLOCKED: Flag '-C' is not allowed for executable 'git'.
+  python -c print(1)       BLOCKED: Flag '-c' is not allowed for executable 'python'.
+  bash -lc id              BLOCKED: Executable 'bash' is not allowed.
+  rg TODO src              ALLOWED
+  python script.py         ALLOWED

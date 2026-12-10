@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "title": "Loop Engineering",
+    "org": "Automated Infrastructure",
+    "byline": "Designed & Architected by\nKaran Paliwal",
+    "link": "linkedin.com/in/karanpaliwalll",
+    "theme": "pixel-brutalist"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "Loop\nEngineering",
+      "highlight": "Loop",
+      "tag": "Explainer",
+      "subtitle": "How builders stopped typing every prompt and started designing the systems that prompt their agents."
+    },
+    {
+      "layout": "split",
+      "section": "Still typing",
+      "title": "Right now,\nyou are the\nloop.",
+      "body": "You open the agent. You type the task. You wait. You read the diff, paste the error back and type again. The agent is fast, but it only works while you sit there. Close the laptop and the work stops. You're its scheduler, its reviewer and its memory.",
+      "annotation": "every turn starts with you",
+      "figure": {
+        "type": "chat",
+        "title": "agent · one session",
+        "caption": "fig. 01: an illustrative session",
+        "messages": [
+          {
+            "who": "you",
+            "text": "Fix the failing auth test."
+          },
+          {
+            "who": "agent",
+            "text": "Done. The test passes now."
+          },
+          {
+            "who": "you",
+            "text": "Lint is failing. Here's the output."
+          },
+          {
+            "who": "agent",
+            "text": "Fixed the lint errors."
+          },
+          {
+            "who": "you",
+            "text": "Now the signup test fails."
+          },
+          {
+            "who": "agent",
+            "text": "Good catch. Fixing it now."
+          }
+        ]
+      },
+      "figure_top": 110,
+      "figure_bottom": 880,
+      "kicker": "The agent is fast. You are the bottleneck."
+    },
+    {
+      "layout": "triad",
+      "section": "The third shift",
+      "items": [
+        {
+          "word": "Prompt.",
+          "note": "“What should I say?”",
+          "sub": "You polish the ask."
+        },
+        {
+          "word": "Context.",
+          "note": "“What should it see?”",
+          "sub": "You curate the window."
+        },
+        {
+          "word": "Loop.",
+          "note": "“Who does the prompting?”",
+          "sub": "A system you design."
+        }
+      ],
+      "body": "Each shift moved the question up a level. Peter Steinberger, Boris Cherny and Addy Osmani put words to the third one in June 2026. It doesn't replace the first two. A loop still runs on good prompts and clean context.",
+      "kicker": "Each layer still sits on the one below."
+    },
+    {
+      "layout": "split",
+      "section": "The definition",
+      "title": "A loop is a\ngoal with a\nstop rule.",
+      "body": "You set the purpose once. The agent acts, something checks the result, the plan adjusts, and it goes again. It stops only when a condition you can verify is true.",
+      "contrast": [
+        {
+          "tag": "Never ends",
+          "text": "“make the site faster”",
+          "strike": true
+        },
+        {
+          "tag": "Ends",
+          "text": "“home page under 2s in the perf test”",
+          "emphasis": true
+        }
+      ],
+      "figure_width": "half",
+      "figure": {
+        "type": "cycle",
+        "node_w": 240,
+        "nodes": [
+          {
+            "label": "Goal",
+            "text": "say what “done” looks like"
+          },
+          {
+            "label": "Action",
+            "text": "agent edits, runs, calls tools"
+          },
+          {
+            "label": "Observation",
+            "text": "tests and a checker read it"
+          },
+          {
+            "label": "Adjustment",
+            "text": "fix the plan, go again"
+          }
+        ],
+        "center": {
+          "label": "Stop when",
+          "text": "all auth tests pass and lint is clean"
+        }
+      },
+      "figure_top": 140,
+      "figure_bottom": 900,
+      "kicker": "No stop rule, no loop. Just a costly while(true)."
+    },
+    {
+      "layout": "split",
+      "section": "Anatomy",
+      "title": "Five parts and a memory.",
+      "body": "Take any working loop apart and the same pieces show up. Something starts it. Something keeps agents apart. Something tells them how this project works. Something connects them to real tools. One agent writes while another checks. And a file outside the chat remembers, because, as Osmani puts it, the agent forgets but the repo doesn't.",
+      "figure": {
+        "type": "diagram",
+        "cols": 4,
+        "rows": 3,
+        "node_h": 110,
+        "port_gap": 90,
+        "nodes": [
+          {
+            "id": "auto",
+            "label": "Automation",
+            "text": "a schedule or event starts it",
+            "col": 0,
+            "row": 1
+          },
+          {
+            "id": "skills",
+            "label": "Skills",
+            "text": "how this project works",
+            "col": 1,
+            "row": 0,
+            "colspan": 2
+          },
+          {
+            "id": "maker",
+            "label": "Maker · sub-agent",
+            "text": "drafts the change",
+            "col": 1,
+            "row": 1,
+            "colspan": 2
+          },
+          {
+            "id": "checker",
+            "label": "Checker · sub-agent",
+            "text": "reviews it against tests",
+            "col": 1,
+            "row": 2,
+            "colspan": 2
+          },
+          {
+            "id": "state",
+            "label": "State",
+            "text": "what's done, what's next",
+            "col": 3,
+            "row": 1,
+            "emphasis": true
+          },
+          {
+            "id": "conn",
+            "label": "Connectors",
+            "text": "tracker, DB, Slack",
+            "col": 3,
+            "row": 2
+          }
+        ],
+        "groups": [
+          {
+            "label": "Worktree · its own copy",
+            "members": [
+              "maker",
+              "checker"
+            ],
+            "id": "worktree"
+          }
+        ],
+        "edges": [
+          {
+            "from": "auto",
+            "to": "maker",
+            "label": "kicks off"
+          },
+          {
+            "from": "skills",
+            "to": "worktree",
+            "label": "how we work here"
+          },
+          {
+            "from": "maker",
+            "to": "checker",
+            "label": "draft"
+          },
+          {
+            "from": "checker",
+            "to": "maker",
+            "label": "fix"
+          },
+          {
+            "from": "maker",
+            "to": "state",
+            "label": "logs it"
+          },
+          {
+            "from": "checker",
+            "to": "conn",
+            "label": "opens PR"
+          },
+          {
+            "from": "state",
+            "to": "auto",
+            "label": "next run reads it",
+            "via": "top"
+          }
+        ],
+        "col_widths": [
+          1.25,
+          0.75,
+          0.75,
+          1.25
+        ],
+        "row_heights": [
+          0.3,
+          0.35,
+          0.35
+        ]
+      },
+      "figure_top": 150,
+      "figure_bottom": 910,
+      "kicker": "Skip the state file and every run starts from zero."
+    },
+    {
+      "layout": "full",
+      "section": "One morning",
+      "title": "A morning loop, step by step.",
+      "body": "This is the shape Addy Osmani says he keeps coming back to. Nobody types a prompt. A schedule starts it, a state file carries it, and a person only sees what the loop couldn't finish.",
+      "figure": {
+        "type": "process",
+        "steps": [
+          {
+            "label": "Schedule",
+            "text": "fires every morning"
+          },
+          {
+            "label": "Triage skill",
+            "text": "reads CI failures, issues, commits"
+          },
+          {
+            "label": "State file",
+            "text": "findings written down"
+          },
+          {
+            "label": "Worktree",
+            "text": "one per finding"
+          },
+          {
+            "label": "Maker",
+            "text": "drafts the fix"
+          },
+          {
+            "label": "Checker",
+            "text": "reviews against skills and tests"
+          },
+          {
+            "label": "Connector",
+            "text": "opens the PR, updates the ticket"
+          },
+          {
+            "label": "Triage inbox",
+            "text": "whatever's left, for you",
+            "emphasis": true
+          }
+        ]
+      },
+      "kicker": "Nobody typed a prompt. Somebody designed the loop."
+    },
+    {
+      "layout": "full",
+      "section": "What it won't do",
+      "title": "“Done” is a claim, not a proof.",
+      "title_width": 1060,
+      "body": "The loop moves the work. It doesn't move the responsibility. These five stay yours, however good the loop gets.",
+      "figure": {
+        "type": "table",
+        "columns": [
+          "Still on you",
+          "What slips",
+          "What you keep doing"
+        ],
+        "widths": [
+          0.2,
+          0.4,
+          0.4
+        ],
+        "hand_col": 2,
+        "rows": [
+          [
+            "Verification",
+            "A checker agent is still just an agent.",
+            "read the evidence, not the summary"
+          ],
+          [
+            "Comprehension debt",
+            "Code ships faster than anyone understands it.",
+            "review what you'd have to debug"
+          ],
+          [
+            "Intent debt",
+            "The reasons behind the system get lost.",
+            "write decisions into skills and agent docs"
+          ],
+          [
+            "Cognitive surrender",
+            "You stop judging and start accepting.",
+            "keep the ship-or-block call yourself"
+          ],
+          [
+            "Token cost",
+            "Failed attempts repeat on your bill.",
+            "cap iterations, stop when progress stalls"
+          ]
+        ]
+      },
+      "kicker": "Automate the work. Keep the judgment."
+    },
+    {
+      "layout": "steps",
+      "section": "Where to start",
+      "title": "Build it in this order.",
+      "body": "Don't start with the schedule. A loop that runs on its own but forgets, guesses and grades its own homework just makes mistakes faster, overnight.",
+      "items": [
+        "A state file the agent reads first",
+        "One skill for how this project works",
+        "A separate checker with a stop rule",
+        "Then, and only then, a schedule"
+      ],
+      "kicker": "Memory first. Schedule last."
+    },
+    {
+      "layout": "closing",
+      "title": "Thank\nyou.",
+      "cta": "Stop prompting the agent. Design the loop that does."
+    }
+  ]
+}

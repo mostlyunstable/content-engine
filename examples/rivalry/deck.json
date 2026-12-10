@@ -1,0 +1,512 @@
+{
+  "meta": {
+    "title": "Rivalry: a case study",
+    "org": "Rivalry",
+    "byline": "Product case study\nCompetitor intelligence pipeline",
+    "theme": "swiss-minimal"
+  },
+  "theme_overrides": {
+    "colors": {
+      "accent": "FF5A1F",
+      "on_accent": "111111"
+    }
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "Rivalry.",
+      "highlight": ".",
+      "tag": "A case study",
+      "subtitle": "Competitor intelligence that reads the web so your team doesn't have to.",
+      "facts": [
+        "F14"
+      ]
+    },
+    {
+      "layout": "statement",
+      "section": "The problem",
+      "title": "Competitor moves are public. Reading them is a job.",
+      "highlight": "a job.",
+      "body": "Prices, launches, hires and messaging changes happen in the open. For a product-marketing or sales team, keeping up can mean checking the same pages again and again, and still missing the change that mattered.",
+      "kicker": "Nobody on the team has time to check twelve pages every morning.",
+      "facts": [
+        "F14",
+        "F19"
+      ],
+      "notes": "Motivation is inferred from the README tagline; no time-cost figures are available."
+    },
+    {
+      "layout": "triad",
+      "section": "What it watches",
+      "items": [
+        {
+          "word": "Pricing.",
+          "note": "Did they just move upmarket?",
+          "sub": "Rendered with Playwright, plans and prices extracted."
+        },
+        {
+          "word": "Changelogs.",
+          "note": "What did they ship?",
+          "sub": "RSS when there is one, HTML when not."
+        },
+        {
+          "word": "Hiring.",
+          "note": "Where are they going next?",
+          "sub": "Greenhouse and Lever boards, roles counted by team."
+        }
+      ],
+      "highlight_index": 2,
+      "body": "Four public sources per competitor: pricing pages, changelogs, job boards, and news (still experimental). Each one answers a different question a sales team gets asked.",
+      "kicker": "Three questions, answered while you sleep.",
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "layout": "showcase",
+      "section": "The product",
+      "title": "Every change arrives explained.",
+      "body": "The dashboard lists signals instead of pages. Each one says what changed, why it matters, and how sure the model is.",
+      "figure": {
+        "path": "shots/dashboard.png",
+        "frame": "browser",
+        "url": "localhost:3000/signals",
+        "mode": "cover",
+        "focus": [
+          0.0,
+          0.0
+        ],
+        "caption": "fig. 01: dashboard with sample data",
+        "callouts": [
+          {
+            "x": 0.155,
+            "y": 0.1,
+            "title": "A category",
+            "text": "pricing, product, hiring or positioning"
+          },
+          {
+            "x": 0.705,
+            "y": 0.141,
+            "title": "The so-what",
+            "text": "two sentences on why it matters"
+          },
+          {
+            "x": 0.74,
+            "y": 0.289,
+            "title": "A confidence level",
+            "text": "high, medium or low, set by the model"
+          },
+          {
+            "x": 0.945,
+            "y": 0.113,
+            "title": "A living battlecard",
+            "text": "updated with every signal"
+          }
+        ]
+      },
+      "kicker": "A signal you can forward without rewriting it.",
+      "facts": [
+        "F9",
+        "F10",
+        "F18"
+      ]
+    },
+    {
+      "layout": "split",
+      "section": "Under the hood",
+      "title": "One pipeline, one source of truth.",
+      "body": "A scheduler starts the run. Workers collect, Postgres remembers, the differ decides what is new, and Claude explains only that. The API, the dashboard and Slack all read from the same tables.",
+      "figure": {
+        "type": "diagram",
+        "cols": 4,
+        "rows": 3,
+        "col_widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "beat",
+            "label": "Beat",
+            "text": "every 6 hours",
+            "col": 0,
+            "row": 0
+          },
+          {
+            "id": "workers",
+            "label": "Collectors",
+            "text": "one task per source",
+            "col": 1,
+            "row": 0
+          },
+          {
+            "id": "db",
+            "label": "Postgres",
+            "text": "snapshots and signals",
+            "col": 2,
+            "row": 1
+          },
+          {
+            "id": "differ",
+            "label": "Differ",
+            "text": "what actually changed",
+            "col": 3,
+            "row": 0,
+            "emphasis": true
+          },
+          {
+            "id": "claude",
+            "label": "Analyst · Claude",
+            "text": "so-what and talk track",
+            "col": 3,
+            "row": 2
+          },
+          {
+            "id": "cards",
+            "label": "Battlecards",
+            "text": "new revision",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "api",
+            "label": "API + dashboard",
+            "text": "FastAPI, Next.js",
+            "col": 0,
+            "row": 2
+          },
+          {
+            "id": "slack",
+            "label": "Slack digest",
+            "text": "weekdays 09:00",
+            "col": 0,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "beat",
+            "to": "workers",
+            "label": "starts"
+          },
+          {
+            "from": "workers",
+            "to": "differ",
+            "label": "snapshot",
+            "via": "top"
+          },
+          {
+            "from": "differ",
+            "to": "db",
+            "label": "signals"
+          },
+          {
+            "from": "differ",
+            "to": "claude",
+            "label": "explain"
+          },
+          {
+            "from": "claude",
+            "to": "cards",
+            "label": "merges"
+          },
+          {
+            "from": "db",
+            "to": "slack",
+            "label": "reads"
+          },
+          {
+            "from": "cards",
+            "to": "api",
+            "label": "serves"
+          }
+        ]
+      },
+      "figure_top": 190,
+      "figure_bottom": 900,
+      "kicker": "Wide collection, narrow explanation.",
+      "facts": [
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F12",
+        "F16"
+      ]
+    },
+    {
+      "layout": "compare",
+      "section": "The key decision",
+      "title": "Compare snapshots, then explain the change.",
+      "highlight": "snapshots,",
+      "columns": [
+        {
+          "label": "Diffing raw HTML",
+          "title": "Everything looks like news",
+          "points": [
+            "Pages change constantly: layouts, scripts, experiments",
+            "Every redesign would trigger an alert",
+            "The model would spend calls explaining noise"
+          ]
+        },
+        {
+          "label": "Diffing normalised snapshots",
+          "title": "Only real moves survive",
+          "emphasis": true,
+          "points": [
+            "Compares plans, prices, features, entries and role counts",
+            "Emits added, removed or changed, nothing else",
+            "Cosmetic edits never become signals"
+          ]
+        }
+      ],
+      "kicker": "Plans and prices rarely change. That's why it works.",
+      "facts": [
+        "F8"
+      ],
+      "notes": "Rationale paraphrased from docs/architecture.md, 'Design decisions'."
+    },
+    {
+      "layout": "full",
+      "section": "One run",
+      "title": "From a pricing page to a talk track.",
+      "body": "What happens between the schedule firing and the sales team reading about it. Nobody opens a browser.",
+      "figure": {
+        "type": "process",
+        "per_row": 4,
+        "steps": [
+          {
+            "label": "Schedule",
+            "text": "beat fires every 6 hours"
+          },
+          {
+            "label": "Collect",
+            "text": "one task per competitor and source"
+          },
+          {
+            "label": "Snapshot",
+            "text": "normalised, stored in Postgres"
+          },
+          {
+            "label": "Diff",
+            "text": "added, removed or changed"
+          },
+          {
+            "label": "Explain",
+            "text": "Claude adds category and so-what"
+          },
+          {
+            "label": "Merge",
+            "text": "battlecard gets a new revision"
+          },
+          {
+            "label": "Digest",
+            "text": "Slack, weekdays at 09:00",
+            "emphasis": true
+          }
+        ]
+      },
+      "facts": [
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "layout": "split",
+      "mirror": true,
+      "section": "The model's job",
+      "title": "Claude only sees what changed.",
+      "body": "Each signal gets one short call: the change, the before and the after. The model returns a category, a so-what, a talk track and its own confidence, and is told to cite nothing it can't see.",
+      "figure": {
+        "type": "code",
+        "title": "src/rivalry/analyst.py",
+        "code": "# one call per signal, never per page\nPROMPT = \"\"\"You are a competitive-intelligence analyst.\nA change was detected.\nCompetitor: {name}. Source: {source}.\nChange: {kind} {subject}.\nBefore: {before}. After: {after}.\nReturn JSON:\n  category: pricing | product | hiring | positioning\n  so_what: two sentences on why it matters to us\n  talk_track: one sentence sales can say\n  confidence: low | medium | high\nCite nothing you can't see.\"\"\""
+      },
+      "figure_width": "half",
+      "figure_top": 150,
+      "figure_bottom": 860,
+      "kicker": "Small context, honest output.",
+      "facts": [
+        "F9"
+      ]
+    },
+    {
+      "layout": "split",
+      "section": "Where it lands",
+      "title": "The digest arrives before standup.",
+      "body": "At 09:00 on weekdays, yesterday's signals post to #competitive, grouped by competitor with the most confident first. Every line links to its source.",
+      "figure": {
+        "type": "image",
+        "path": "shots/slack-digest.png",
+        "frame": "window",
+        "mode": "fit",
+        "caption": "fig. 02: Slack digest with sample data"
+      },
+      "figure_width": "half",
+      "figure_top": 130,
+      "figure_bottom": 880,
+      "annotation": "every line links to its source",
+      "kicker": "Meet the team where it already reads.",
+      "facts": [
+        "F7",
+        "F18"
+      ]
+    },
+    {
+      "layout": "split",
+      "mirror": true,
+      "section": "The stack",
+      "title": "Five layers, one model call per change.",
+      "body": "Mostly well-worn tools. The only novel part is the step between the differ and the battlecard.",
+      "figure": {
+        "type": "stack",
+        "layers": [
+          {
+            "label": "Surface",
+            "text": "Dashboard and Slack",
+            "items": [
+              "Next.js",
+              "Tailwind",
+              "Slack SDK"
+            ]
+          },
+          {
+            "label": "API",
+            "text": "Read and add competitors",
+            "items": [
+              "FastAPI",
+              "Pydantic"
+            ]
+          },
+          {
+            "label": "Intelligence",
+            "text": "Explain each signal",
+            "items": [
+              "Anthropic API"
+            ],
+            "emphasis": true
+          },
+          {
+            "label": "Collection",
+            "text": "Scheduled workers",
+            "items": [
+              "Celery",
+              "Redis",
+              "Playwright",
+              "feedparser"
+            ]
+          },
+          {
+            "label": "Memory",
+            "text": "Snapshots, signals, battlecards",
+            "items": [
+              "PostgreSQL",
+              "SQLAlchemy"
+            ]
+          }
+        ]
+      },
+      "figure_width": "half",
+      "figure_top": 150,
+      "figure_bottom": 890,
+      "facts": [
+        "F12",
+        "F13",
+        "F16"
+      ]
+    },
+    {
+      "layout": "full",
+      "section": "Honest status",
+      "title": "What's built, and what isn't yet.",
+      "body": "Rivalry is early. Two collectors are stable, two are partial, and nothing has been measured in production yet.",
+      "figure": {
+        "type": "table",
+        "columns": [
+          "Part",
+          "State",
+          "What that means"
+        ],
+        "widths": [
+          0.22,
+          0.28,
+          0.5
+        ],
+        "hand_col": 2,
+        "rows": [
+          [
+            "Pricing pages",
+            "Stable",
+            "rendered, plans and prices extracted"
+          ],
+          [
+            "Changelogs",
+            "Stable",
+            "RSS or HTML"
+          ],
+          [
+            "Job boards",
+            "Partial",
+            "Greenhouse and Lever only"
+          ],
+          [
+            "News",
+            "Experimental",
+            "Google News RSS"
+          ],
+          [
+            "Notion export",
+            "Planned",
+            "not built yet"
+          ],
+          [
+            "Impact",
+            "Not measured",
+            "no usage or accuracy data yet"
+          ]
+        ]
+      },
+      "kicker": "Stable where it matters most. Honest about the rest.",
+      "facts": [
+        "F4",
+        "F5",
+        "F15"
+      ],
+      "notes": "Impact metrics are unavailable in the material: the row says so instead of guessing. (F20: usage, accuracy and time-saved figures are not in the material.)"
+    },
+    {
+      "layout": "steps",
+      "section": "Try it",
+      "title": "Running in four steps.",
+      "body": "Everything runs in Docker: six services, one compose file.",
+      "items": [
+        "Copy .env.example to .env",
+        "Add your Anthropic and Slack keys",
+        "Run docker compose up",
+        "Open localhost:3000"
+      ],
+      "kicker": "Keys in, competitors out.",
+      "facts": [
+        "F16",
+        "F17"
+      ]
+    },
+    {
+      "layout": "closing",
+      "title": "Read the changes.\nSkip the web.",
+      "highlight": "changes.",
+      "cta": "Rivalry watches competitors' public moves and tells your team what they mean."
+    }
+  ]
+}

@@ -1,0 +1,592 @@
+{
+ "ingest": {
+  "files_processed": 262,
+  "entries_written": 539
+ },
+ "runs": {
+  "forge_cli_default_top8": {
+   "P@5": 0.0,
+   "R@10": 0.0,
+   "MRR": 0.0,
+   "zero_result_queries": 20,
+   "per_query": [
+    {
+     "id": "q1",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q2",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q3",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q4",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q5",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q6",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q7",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q8",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q9",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q10",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q11",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q12",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q13",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q14",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q15",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q16",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q17",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q18",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q19",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q20",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    }
+   ]
+  },
+  "forge_cli_top10": {
+   "P@5": 0.0,
+   "R@10": 0.0,
+   "MRR": 0.0,
+   "zero_result_queries": 20,
+   "per_query": [
+    {
+     "id": "q1",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q2",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q3",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q4",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q5",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q6",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q7",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q8",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q9",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q10",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q11",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q12",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q13",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q14",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q15",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q16",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q17",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q18",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q19",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    },
+    {
+     "id": "q20",
+     "n_results": 0,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": []
+    }
+   ]
+  },
+  "counterfactual_OR_top10": {
+   "P@5": 0.7016666666666667,
+   "R@10": 0.7866666666666666,
+   "MRR": 0.635,
+   "zero_result_queries": 0,
+   "per_query": [
+    {
+     "id": "q1",
+     "n_results": 10,
+     "p5": 1.0,
+     "r10": 1.0,
+     "mrr": 1.0,
+     "top3": [
+      "forge/backend/src/forge/infrastructure/search/qdrant_client.py",
+      "forge/backend/src/forge/presentation/cli/plugins/automation.py",
+      "forge/backend/src/forge/presentation/deps.py"
+     ]
+    },
+    {
+     "id": "q2",
+     "n_results": 10,
+     "p5": 0.5,
+     "r10": 1.0,
+     "mrr": 1.0,
+     "top3": [
+      "forge/backend/src/forge/application/conversation/token_manager.py",
+      "forge/backend/src/forge/application/conversation/context_manager.py",
+      "forge/backend/src/forge/application/conversation/send_conversation_message.py"
+     ]
+    },
+    {
+     "id": "q3",
+     "n_results": 10,
+     "p5": 0.0,
+     "r10": 1.0,
+     "mrr": 0.16666666666666666,
+     "top3": [
+      "forge/docs/architecture/00-system-overview.md",
+      "forge/backend/src/forge/presentation/deps.py",
+      "forge/backend/src/forge/presentation/app.py"
+     ]
+    },
+    {
+     "id": "q4",
+     "n_results": 10,
+     "p5": 1.0,
+     "r10": 1.0,
+     "mrr": 1.0,
+     "top3": [
+      "forge/backend/src/forge/infrastructure/search/embedding_service.py",
+      "forge/backend/src/forge/infrastructure/llm/llm_service.py",
+      "forge/backend/src/forge/infrastructure/search/sqlite_embedding_cache.py"
+     ]
+    },
+    {
+     "id": "q5",
+     "n_results": 10,
+     "p5": 0.5,
+     "r10": 0.5,
+     "mrr": 0.2,
+     "top3": [
+      "forge/backend/src/forge/application/indexing/reindex_detector.py",
+      "forge/docs/EVOLUTION_ENGINE.md",
+      "forge/backend/src/forge/infrastructure/code_indexer/tree_sitter_parser.py"
+     ]
+    },
+    {
+     "id": "q6",
+     "n_results": 10,
+     "p5": 1.0,
+     "r10": 1.0,
+     "mrr": 1.0,
+     "top3": [
+      "forge/backend/src/forge/application/indexing/incremental_index_usecase.py",
+      "forge/docs/EVOLUTION_ENGINE.md",
+      "forge/docs/architecture/ADR-0004-tree-sitter.md"
+     ]
+    },
+    {
+     "id": "q7",
+     "n_results": 10,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": [
+      "forge/docs/architecture/00-system-overview.md",
+      "forge/docs/architecture/ADR-0002-postgresql.md",
+      "forge/backend/src/forge/infrastructure/code_indexer/tree_sitter_code_indexer.py"
+     ]
+    },
+    {
+     "id": "q8",
+     "n_results": 10,
+     "p5": 1.0,
+     "r10": 1.0,
+     "mrr": 0.3333333333333333,
+     "top3": [
+      "forge/docs/architecture/ADR-0004-tree-sitter.md",
+      "forge/backend/src/forge/infrastructure/code_indexer/dependency_extractor.py",
+      "forge/backend/src/forge/infrastructure/code_indexer/tree_sitter_code_indexer.py"
+     ]
+    },
+    {
+     "id": "q9",
+     "n_results": 10,
+     "p5": 1.0,
+     "r10": 1.0,
+     "mrr": 0.5,
+     "top3": [
+      "forge/backend/src/forge/application/indexing/incremental_index_usecase.py",
+      "forge/backend/src/forge/application/indexing/memory_extractor.py",
+      "forge/backend/src/forge/application/indexing/full_index_usecase.py"
+     ]
+    },
+    {
+     "id": "q10",
+     "n_results": 10,
+     "p5": 1.0,
+     "r10": 1.0,
+     "mrr": 1.0,
+     "top3": [
+      "forge/backend/src/forge/config/settings.py",
+      "forge/backend/src/forge/presentation/cli/plugins/automation.py",
+      "forge/backend/src/forge/presentation/app.py"
+     ]
+    },
+    {
+     "id": "q11",
+     "n_results": 10,
+     "p5": 1.0,
+     "r10": 1.0,
+     "mrr": 1.0,
+     "top3": [
+      "forge/backend/src/forge/infrastructure/search/context_retriever.py",
+      "forge/backend/src/forge/application/conversation/reasoning_engine.py",
+      "forge/backend/src/forge/infrastructure/search/intent_router.py"
+     ]
+    },
+    {
+     "id": "q12",
+     "n_results": 10,
+     "p5": 1.0,
+     "r10": 1.0,
+     "mrr": 1.0,
+     "top3": [
+      "forge/backend/src/forge/infrastructure/search/lexical_scorer.py",
+      "forge/backend/src/forge/infrastructure/search/context_retriever.py",
+      "forge/backend/src/forge/application/conversation/reasoning_engine.py"
+     ]
+    },
+    {
+     "id": "q13",
+     "n_results": 10,
+     "p5": 1.0,
+     "r10": 1.0,
+     "mrr": 1.0,
+     "top3": [
+      "forge/backend/src/forge/infrastructure/search/qdrant_client.py",
+      "forge/docs/architecture/00-system-overview.md",
+      "forge/backend/src/forge/infrastructure/search/in_memory_vector_store.py"
+     ]
+    },
+    {
+     "id": "q14",
+     "n_results": 10,
+     "p5": 0.0,
+     "r10": 0.0,
+     "mrr": 0.0,
+     "top3": [
+      "forge/docs/architecture/00-system-overview.md",
+      "forge/backend/src/forge/infrastructure/database/connection.py",
+      "forge/backend/src/forge/application/chat/send_message.py"
+     ]
+    },
+    {
+     "id": "q15",
+     "n_results": 10,
+     "p5": 0.5,
+     "r10": 0.5,
+     "mrr": 0.5,
+     "top3": [
+      "forge/backend/src/forge/domain/analysis/value_objects/change_type.py",
+      "forge/backend/src/forge/application/indexing/incremental_index_usecase.py",
+      "forge/backend/src/forge/application/conversation/reasoning_engine.py"
+     ]
+    },
+    {
+     "id": "q16",
+     "n_results": 10,
+     "p5": 0.3333333333333333,
+     "r10": 0.3333333333333333,
+     "mrr": 0.25,
+     "top3": [
+      "forge/backend/src/forge/presentation/deps.py",
+      "forge/backend/src/forge/presentation/app.py",
+      "forge/docs/architecture/00-system-overview.md"
+     ]
+    },
+    {
+     "id": "q17",
+     "n_results": 10,
+     "p5": 1.0,
+     "r10": 1.0,
+     "mrr": 1.0,
+     "top3": [
+      "forge/backend/src/forge/application/indexing/full_index_usecase.py",
+      "forge/backend/src/forge/infrastructure/search/intent_router.py",
+      "forge/backend/src/forge/domain/knowledge_graph/repository_contracts/graph_adapter.py"
+     ]
+    },
+    {
+     "id": "q18",
+     "n_results": 10,
+     "p5": 1.0,
+     "r10": 1.0,
+     "mrr": 1.0,
+     "top3": [
+      "forge/backend/src/forge/config/metrics.py",
+      "forge/backend/src/forge/presentation/middleware/metrics.py",
+      "forge/backend/src/forge/presentation/routes/metrics.py"
+     ]
+    },
+    {
+     "id": "q19",
+     "n_results": 10,
+     "p5": 1.0,
+     "r10": 1.0,
+     "mrr": 0.5,
+     "top3": [
+      "forge/backend/src/forge/infrastructure/search/intent_router.py",
+      "forge/backend/src/forge/infrastructure/code_indexer/tree_sitter_code_indexer.py",
+      "forge/backend/src/forge/application/indexing/full_index_usecase.py"
+     ]
+    },
+    {
+     "id": "q20",
+     "n_results": 10,
+     "p5": 0.2,
+     "r10": 0.4,
+     "mrr": 0.25,
+     "top3": [
+      "forge/backend/src/forge/application/analysis/risk_calculator.py",
+      "forge/docs/architecture/00-system-overview.md",
+      "forge/backend/src/forge/application/conversation/reasoning_engine.py"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,683 @@
+{
+  "meta": {
+    "title": "Forge",
+    "org": "Forge\nCase study",
+    "byline": "Read from the source\nat commit 1f0abf5",
+    "theme": "pixel-brutalist"
+  },
+  "theme_overrides": {
+    "colors": {
+      "accent": "FF6A33",
+      "group": "F6E3D6",
+      "pill_text": "FF6A33",
+      "bubble_you": "FF6A33"
+    }
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "Forge",
+      "tag": "an engineering case study",
+      "subtitle": "A persistent engineering memory, audited from its own code.",
+      "scale": 1.25
+    },
+    {
+      "layout": "statement",
+      "title": "Built as memory.\nShipped as an agent.",
+      "highlight": "an agent.",
+      "body": "Forge's README says memory is the product. Its first 37 days built one: code indexing, a dependency graph, hybrid retrieval and a 43-route API. The next 25 added an agent loop, shell tools and a terminal dashboard. This case study reads the source to see where the two halves meet.",
+      "facts": [
+        "F02",
+        "F29",
+        "F30"
+      ]
+    },
+    {
+      "layout": "metrics",
+      "section": "The system",
+      "title": "Sixty-two days, one author account.",
+      "stats": [
+        {
+          "value": "20,836",
+          "label": "lines of backend Python",
+          "note": "309 files in forge/backend/src"
+        },
+        {
+          "value": "482",
+          "label": "test functions",
+          "note": "10,412 lines, incl. red-team and chaos suites"
+        },
+        {
+          "value": "43",
+          "label": "API route handlers",
+          "note": "42 check a JWT; README lists 33"
+        },
+        {
+          "value": "58",
+          "label": "commits",
+          "note": "June 19 to August 20, 2026"
+        }
+      ],
+      "kicker": "Counted at commit 1f0abf5.",
+      "facts": [
+        "F01",
+        "F02",
+        "F29"
+      ]
+    },
+    {
+      "layout": "full",
+      "section": "The system",
+      "title": "Five front doors\nin nine weeks.",
+      "body": "An API and a VS Code extension, then a desktop app, a terminal CLI and a dashboard. Hybrid retrieval and the failure-injection tests landed in between. The README now calls the desktop and VS Code clients legacy.",
+      "figure": {
+        "type": "timeline",
+        "events": [
+          {
+            "when": "Jun 19",
+            "title": "API + VS Code",
+            "text": "FastAPI, JWT, an editor extension"
+          },
+          {
+            "when": "Jun 21",
+            "title": "Desktop app",
+            "text": "Tauri, React, D3 graph"
+          },
+          {
+            "when": "Jul 26",
+            "title": "Terminal CLI",
+            "text": "Typer, SQLite full-text search",
+            "emphasis": true
+          },
+          {
+            "when": "Aug 6",
+            "title": "Dashboard",
+            "text": "Textual, agent orchestrator"
+          }
+        ]
+      },
+      "facts": [
+        "F30",
+        "F33"
+      ]
+    },
+    {
+      "layout": "split",
+      "section": "Design",
+      "title": "Four layers, and tests that hold the lines.",
+      "highlight": "tests",
+      "body": "Domain code imports nothing from the layers around it. Use cases talk to ports such as ILLMProvider, and the presentation layer constructs the adapters and injects them. Fifteen dependency-rule tests enforce the boundaries, and all fifteen pass when run.",
+      "figure": {
+        "type": "diagram",
+        "cols": 3,
+        "rows": 2,
+        "node_h": 170,
+        "col_widths": [
+          1,
+          0.9,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "pres",
+            "label": "Presentation",
+            "icon": "terminal",
+            "text": "FastAPI routes, Typer CLI, Textual dashboard",
+            "col": 0,
+            "row": 0,
+            "colspan": 3
+          },
+          {
+            "id": "app",
+            "label": "Application",
+            "icon": "branch",
+            "text": "use cases, reasoning engine, ports",
+            "col": 0,
+            "row": 1
+          },
+          {
+            "id": "dom",
+            "label": "Domain",
+            "icon": "book",
+            "text": "entities, value objects, contracts",
+            "col": 1,
+            "row": 1,
+            "emphasis": true
+          },
+          {
+            "id": "infra",
+            "label": "Infrastructure",
+            "icon": "database",
+            "text": "vectors, SQLite graphs, SQL, LLM",
+            "col": 2,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "pres",
+            "to": "app",
+            "label": "calls"
+          },
+          {
+            "from": "pres",
+            "to": "infra",
+            "label": "constructs"
+          },
+          {
+            "from": "app",
+            "to": "dom",
+            "label": "uses"
+          },
+          {
+            "from": "infra",
+            "to": "dom",
+            "label": "implements"
+          }
+        ]
+      },
+      "kicker": "Application never imports infrastructure.",
+      "facts": [
+        "F03"
+      ]
+    },
+    {
+      "layout": "full",
+      "section": "Design",
+      "title": "Two rankings fused,\nthen cut to a budget.",
+      "body": "The REST API's retriever. BM25 re-scores only what the vector search returned, so it can reorder results but never recover a chunk the embedding missed. As shipped, steps 6 and 7 are inert.",
+      "figure": {
+        "type": "process",
+        "per_row": 4,
+        "steps": [
+          {
+            "label": "Route intent",
+            "text": "keyword counts weight code, decisions, bugs, graph"
+          },
+          {
+            "label": "Fetch",
+            "text": "1,500 nearest entries per collection"
+          },
+          {
+            "label": "Re-score",
+            "text": "BM25 over those same candidates"
+          },
+          {
+            "label": "Fuse",
+            "text": "rank fusion, k = 60, times intent weight",
+            "emphasis": true
+          },
+          {
+            "label": "Deduplicate",
+            "text": "one entry per file, top 30"
+          },
+          {
+            "label": "Expand",
+            "text": "one hop over imports; no route passes the graph"
+          },
+          {
+            "label": "Merge memory",
+            "text": "decisions and bugs; nothing writes them"
+          },
+          {
+            "label": "Spend budget",
+            "text": "6,500 tokens at 4 characters each"
+          }
+        ]
+      },
+      "kicker": "The budget stops at the first item that doesn't fit.",
+      "facts": [
+        "F04"
+      ]
+    },
+    {
+      "layout": "split",
+      "section": "Design",
+      "title": "A keyword count decides what counts as relevant.",
+      "body": "IntentRouter counts keyword substrings in the query, adds 0.3 for each match anywhere in the conversation, then normalises. The weights scale each stream's fused score. These are its outputs for four sample questions.",
+      "figure": {
+        "type": "table",
+        "columns": [
+          "#",
+          "Query",
+          "Code",
+          "Decisions",
+          "Bugs",
+          "Graph"
+        ],
+        "widths": [
+          0.07,
+          0.41,
+          0.12,
+          0.16,
+          0.12,
+          0.12
+        ],
+        "hand_col": 1,
+        "rows": [
+          [
+            "01",
+            "Where is the token budget enforced?",
+            "1.00",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "02",
+            "Why did we choose SQLite for the graph?",
+            "0.50",
+            "0.50",
+            "0",
+            "0"
+          ],
+          [
+            "03",
+            "What depends on context_retriever.py?",
+            "0.50",
+            "0",
+            "0",
+            "0.50"
+          ],
+          [
+            "04",
+            "Show me the prefix handling",
+            "0.50",
+            "0",
+            "0.50",
+            "0"
+          ]
+        ]
+      },
+      "kicker": "“Prefix” contains “fix”, so it reads as a bug.",
+      "facts": [
+        "F05",
+        "F04"
+      ]
+    },
+    {
+      "layout": "split",
+      "mirror": true,
+      "section": "Design",
+      "title": "Retrieved text is labelled data; commands meet an allowlist.",
+      "highlight": "labelled data",
+      "body": "Retrieved code reaches the model between labelled delimiters, and copies of a delimiter inside it are redacted; tool output is appended unlabelled. A tool call passes the agent's allowlist, then a command policy: 18 executables, no shell, blocked flags, path arguments pinned inside the project.",
+      "figure": {
+        "type": "diagram",
+        "cols": 3,
+        "rows": 2,
+        "node_h": 130,
+        "nodes": [
+          {
+            "id": "ret",
+            "label": "Retrieved code",
+            "icon": "file",
+            "text": "untrusted input",
+            "col": 0,
+            "row": 0
+          },
+          {
+            "id": "wrap",
+            "label": "Delimiters",
+            "icon": "shield",
+            "text": "spoofed markers redacted",
+            "col": 1,
+            "row": 0
+          },
+          {
+            "id": "llm",
+            "label": "Model",
+            "icon": "chat",
+            "text": "up to 10 tool turns",
+            "col": 2,
+            "row": 0
+          },
+          {
+            "id": "tp",
+            "label": "Tool allowlist",
+            "icon": "lock",
+            "text": "per agent profile",
+            "col": 2,
+            "row": 1
+          },
+          {
+            "id": "cp",
+            "label": "Command policy",
+            "icon": "check",
+            "text": "18 executables, paths inside root",
+            "col": 1,
+            "row": 1,
+            "emphasis": true
+          },
+          {
+            "id": "sub",
+            "label": "subprocess",
+            "icon": "terminal",
+            "text": "shell=False, 30 s timeout",
+            "col": 0,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "ret",
+            "to": "wrap",
+            "label": "wrapped"
+          },
+          {
+            "from": "wrap",
+            "to": "llm",
+            "label": "as data"
+          },
+          {
+            "from": "llm",
+            "to": "tp",
+            "label": "tool call"
+          },
+          {
+            "from": "tp",
+            "to": "cp",
+            "label": "if allowed"
+          },
+          {
+            "from": "cp",
+            "to": "sub",
+            "label": "argv"
+          }
+        ]
+      },
+      "kicker": "Plain ../, find -exec, git -C and bash are refused; uv run is not.",
+      "facts": [
+        "F06",
+        "F07",
+        "F09",
+        "F35"
+      ]
+    },
+    {
+      "layout": "cards",
+      "section": "Design",
+      "title": "Indexing is built to run twice.",
+      "body": "The ingestion path assumes it will be interrupted and re-run, and makes the second run cheap.",
+      "items": [
+        {
+          "label": "Cache",
+          "title": "Parse once",
+          "text": "Syntax trees are cached by path and a SHA-256 of the content, for seven days."
+        },
+        {
+          "label": "Embed",
+          "title": "Batch, then retry",
+          "text": "Embeddings go out 50 at a time; a failed batch falls back to one request per item."
+        },
+        {
+          "label": "Diff",
+          "title": "Re-index by change",
+          "text": "A changed file loses its vectors and graph edges before it is re-added. A state hash detects no change.",
+          "emphasis": true
+        },
+        {
+          "label": "Review",
+          "title": "Memory with a queue",
+          "text": "Candidates from comments and commits auto-accept at confidence 0.8; from 0.5 to 0.8 they wait for review."
+        }
+      ],
+      "facts": [
+        "F27"
+      ],
+      "kicker": "Job progress is saved after every phase."
+    },
+    {
+      "layout": "full",
+      "section": "The gap",
+      "title": "Three front doors, and the best retriever behind one.",
+      "highlight": "behind one.",
+      "body": "Each interface builds its own pipeline. The hybrid retriever sits behind the REST API, but no route passes it the dependency graph. The CLI searches a full-text index built from Forge's own source tree, whichever project you open. The dashboard retrieves nothing.",
+      "figure": {
+        "type": "diagram",
+        "cols": 3,
+        "rows": 2,
+        "node_h": 150,
+        "nodes": [
+          {
+            "id": "api",
+            "label": "REST API",
+            "icon": "server",
+            "text": "one model call per message",
+            "col": 0,
+            "row": 0
+          },
+          {
+            "id": "cli",
+            "label": "forge chat",
+            "icon": "terminal",
+            "text": "agent loop; file and shell tools off",
+            "col": 1,
+            "row": 0
+          },
+          {
+            "id": "dash",
+            "label": "Dashboard",
+            "icon": "eye",
+            "text": "orchestrator, empty history",
+            "col": 2,
+            "row": 0
+          },
+          {
+            "id": "ctx",
+            "label": "ContextRetriever",
+            "icon": "search",
+            "text": "vectors + BM25; graph not wired",
+            "col": 0,
+            "row": 1,
+            "emphasis": true
+          },
+          {
+            "id": "fts",
+            "label": "SqliteRetriever",
+            "icon": "database",
+            "text": "FTS5 over Forge's own src",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "none",
+            "label": "No retrieval",
+            "icon": "stop",
+            "text": "context is a fixed string",
+            "col": 2,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "api",
+            "to": "ctx",
+            "label": "retrieves"
+          },
+          {
+            "from": "cli",
+            "to": "fts",
+            "label": "retrieves"
+          },
+          {
+            "from": "dash",
+            "to": "none",
+            "label": "skips"
+          }
+        ]
+      },
+      "facts": [
+        "F10",
+        "F11",
+        "F12",
+        "F08",
+        "F36"
+      ]
+    },
+    {
+      "layout": "split",
+      "section": "The gap",
+      "title": "Twenty questions, no context.",
+      "highlight": "no context.",
+      "body": "Forge's CLI ingester and retriever, run unmodified on the 20 questions from its own certification script. All 20 came back empty: FTS5 joins the words with AND, so 'where', 'the' and every other term must share one 2,000-character chunk, and the LIKE fallback does the same. P@5: share of the top five that are right.",
+      "figure": {
+        "type": "chart",
+        "categories": [
+          "P@5",
+          "R@10",
+          "MRR"
+        ],
+        "series": [
+          {
+            "name": "As shipped: 0 of 20 returned results",
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "OR-joined (our change)",
+            "values": [
+              0.7,
+              0.79,
+              0.64
+            ]
+          }
+        ],
+        "format": "{:.2f}"
+      },
+      "kicker": "Reproduced by us; the OR variant and MRR are our additions.",
+      "facts": [
+        "F10",
+        "F13"
+      ]
+    },
+    {
+      "layout": "full",
+      "section": "The evidence",
+      "title": "Five sets of numbers.\nNone measures the retriever.",
+      "highlight": "None",
+      "body": "Each reported figure, traced to the code that could have produced it. certification.py, the one script that runs Forge's own retriever, has no committed results.",
+      "figure": {
+        "type": "table",
+        "columns": [
+          "Report",
+          "Claims",
+          "Traced to"
+        ],
+        "widths": [
+          0.24,
+          0.3,
+          0.46
+        ],
+        "hand_col": 2,
+        "rows": [
+          [
+            "benchmark_v1",
+            "P@5 0.00, hallucination 33%",
+            "a mock returning three fixed paths; reproduced"
+          ],
+          [
+            "benchmark_v2",
+            "P@5 0.94 on 25 queries",
+            "no script writes it; its 20 questions cite records absent from the repo"
+          ],
+          [
+            "benchmark_v3",
+            "P@5 0.92 on 40 sessions",
+            "dataset has 2 sessions; script computes no P@5"
+          ],
+          [
+            "QA audit, cert. v3",
+            "100% retention, 91.2% plans",
+            "placeholder responses inside the scripts; reproduced"
+          ],
+          [
+            "certification_v2",
+            "P@5 0.92, R@10 0.96",
+            "no generating code; calls its performance figures simulated"
+          ]
+        ]
+      },
+      "kicker": "The v2 and v3 files were added empty on Jul 26; numbers came Jul 30.",
+      "facts": [
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22"
+      ],
+      "title_width": 1150
+    },
+    {
+      "layout": "compare",
+      "section": "The evidence",
+      "title": "The tests set up what the product never does.",
+      "body": "set_tools_base_dir runs in the tests and the eval harness, and nowhere else. Of the security tests that run offline, 41 pass and 2 red-team cases fail on logic.",
+      "columns": [
+        {
+          "label": "under test",
+          "title": "A project root is set",
+          "points": [
+            "read_file stays inside it",
+            "Shell commands meet the allowlist",
+            "learn_rule writes project rules",
+            "Sub-agents run on a mocked model"
+          ]
+        },
+        {
+          "label": "as shipped",
+          "title": "No entry point sets it",
+          "emphasis": true,
+          "points": [
+            "File, shell and rule tools refuse",
+            "run_python_code still runs, unchecked",
+            "Delegated sub-agents get no tools",
+            "Nothing writes decisions or bugs to vectors"
+          ]
+        }
+      ],
+      "kicker": "Closed for files and shell. Open for Python.",
+      "facts": [
+        "F08",
+        "F09",
+        "F14",
+        "F24"
+      ]
+    },
+    {
+      "layout": "steps",
+      "section": "The path",
+      "title": "Six changes\nreconnect the\nmemory.",
+      "body": "Our recommendations. Item 5 rests on NVIDIA's model card, which lists 1,024 dimensions; Forge creates its collections at 1,536.",
+      "items": [
+        "Route forge chat through ContextRetriever",
+        "Pass the dependency graph to every retriever",
+        "Write decisions and bugs to vectors on save",
+        "Set the tool root; gate Python and uv like the shell",
+        "Size collections to the model's 1,024 dimensions",
+        "Make one script produce every reported number"
+      ],
+      "facts": [
+        "F10",
+        "F13",
+        "F14",
+        "F08",
+        "F25",
+        "F22",
+        "F35",
+        "F36"
+      ]
+    },
+    {
+      "layout": "closing",
+      "title": "The engineering\nis written.\nWire it.",
+      "highlight": "Wire it.",
+      "cta": "Forge's retrieval design and layering hold up in code. What's missing is the wiring between them, a tighter sandbox and a benchmark that runs."
+    }
+  ]
+}

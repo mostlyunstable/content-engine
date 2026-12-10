@@ -1,0 +1,13 @@
+{
+  "slug": "forge",
+  "project": "Forge",
+  "subject": "A persistent engineering-memory system for codebases: indexing, hybrid retrieval, an agent loop, audited from source.",
+  "audience": ["senior engineers", "technical recruiters", "potential clients"],
+  "purpose": "engineering case study, read on screen and shared as a PDF",
+  "personality": ["investigative", "honest", "technical", "precise", "critical", "engineering"],
+  "subject_tags": ["systems", "architecture", "forge", "tool", "evaluation", "infrastructure"],
+  "hue_anchors": [38, 250, 200],
+  "neutral_hue": 70,
+  "density": 1.1,
+  "format": "screen"
+}

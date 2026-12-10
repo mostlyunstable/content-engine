@@ -1,0 +1,8 @@
+[
+  {"id": "X1", "claim": "Example of a testable goal: p95 under 300 ms on checkout in the load test", "value": "p95, 300 ms", "source": "illustration written for the deck", "status": "illustrative"},
+  {"id": "X2", "claim": "Example budget: exit after 8 attempts", "value": "8", "source": "illustration written for the deck", "status": "illustrative"},
+  {"id": "X3", "claim": "Example schedule: a nightly run at 02:00", "value": "02:00", "source": "illustration written for the deck", "status": "illustrative"},
+  {"id": "X4", "claim": "Figure of speech: code you'd debug at 3 a.m.", "value": "3 a.m.", "source": "idiom", "status": "illustrative"},
+  {"id": "C1", "claim": "Language models keep no memory between separate sessions unless state is provided to them", "source": "general property of stateless model APIs", "status": "verified"},
+  {"id": "C2", "claim": "A git worktree gives an agent an isolated working copy on its own branch", "source": "git-worktree documentation", "status": "verified"}
+]

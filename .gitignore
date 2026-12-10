@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+out/
+render/
+*.build.json
+.DS_Store

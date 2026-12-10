@@ -1,0 +1,5 @@
+Where is the token budget enforced?           code=1.00  decisions=0.00  bugs=0.00  graph=0.00  graph-neighbour multiplier=0.90
+Why did we choose SQLite for the graph?       code=0.50  decisions=0.50  bugs=0.00  graph=0.00  graph-neighbour multiplier=0.90
+What depends on context_retriever.py?         code=0.50  decisions=0.00  bugs=0.00  graph=0.50  graph-neighbour multiplier=1.40
+Fix the crash in the indexer                  code=0.43  decisions=0.00  bugs=0.57  graph=0.00  graph-neighbour multiplier=0.90
+Show me the prefix handling                   code=0.50  decisions=0.00  bugs=0.50  graph=0.00  graph-neighbour multiplier=0.90

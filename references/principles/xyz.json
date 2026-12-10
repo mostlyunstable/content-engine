@@ -1,0 +1,746 @@
+{
+ "source": "xyz.pdf",
+ "pages": [
+  {
+   "page": 1,
+   "background": "2A42D2",
+   "background_luminance": 0.277,
+   "background_is_colour": true,
+   "whitespace": 0.741,
+   "accent_coverage": 0.0241,
+   "ink_coverage": 0.2344,
+   "accent_hue_families": 2,
+   "palette": [
+    [
+     "2A42D2",
+     0.7388
+    ],
+    [
+     "F6F6EA",
+     0.2242
+    ],
+    [
+     "727ED2",
+     0.0083
+    ],
+    [
+     "425AD2",
+     0.0075
+    ],
+    [
+     "102DE4E",
+     0.0042
+    ],
+    [
+     "AEBADE",
+     0.0041
+    ],
+    [
+     "DEDEDE",
+     0.0013
+    ],
+    [
+     "2A4ED2",
+     0.0013
+    ]
+   ],
+   "centre_of_mass": [
+    0.431,
+    0.484
+   ],
+   "lr_balance": 0.636,
+   "tb_balance": 0.479,
+   "type": {
+    "words": 27,
+    "body_size_pt": 15.0,
+    "display_size_pt": 212.0,
+    "scale_ratio": 14.13,
+    "distinct_sizes": 5,
+    "families": [
+     "BigShouldersDisplay",
+     "Caveat",
+     "FamiljenGrotesk"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 5,
+    "shared_axes": 3,
+    "lines_on_shared_axes": 0.78,
+    "margins": {
+     "left": 0.038,
+     "right": 0.034,
+     "top": 0.072,
+     "bottom": 0.152
+    },
+    "text_area": 0.477
+   }
+  },
+  {
+   "page": 2,
+   "background": "2A42D2",
+   "background_luminance": 0.277,
+   "background_is_colour": true,
+   "whitespace": 0.59,
+   "accent_coverage": 0.0898,
+   "ink_coverage": 0.3203,
+   "accent_hue_families": 2,
+   "palette": [
+    [
+     "2A42D2",
+     0.5848
+    ],
+    [
+     "F6F6EA",
+     0.2324
+    ],
+    [
+     "102DE4E",
+     0.0607
+    ],
+    [
+     "EADED2",
+     0.0603
+    ],
+    [
+     "425AD2",
+     0.0062
+    ],
+    [
+     "727ED2",
+     0.0059
+    ],
+    [
+     "1E36AE",
+     0.0048
+    ],
+    [
+     "AEBADE",
+     0.0042
+    ]
+   ],
+   "centre_of_mass": [
+    0.629,
+    0.478
+   ],
+   "lr_balance": 0.194,
+   "tb_balance": 0.548,
+   "type": {
+    "words": 222,
+    "body_size_pt": 14.0,
+    "display_size_pt": 82.5,
+    "scale_ratio": 5.89,
+    "distinct_sizes": 7,
+    "families": [
+     "BigShouldersDisplay",
+     "Caveat",
+     "FamiljenGrotesk"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 9,
+    "shared_axes": 3,
+    "lines_on_shared_axes": 0.79,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.069,
+     "bottom": 0.056
+    },
+    "text_area": 0.172
+   }
+  },
+  {
+   "page": 3,
+   "background": "2A42D2",
+   "background_luminance": 0.277,
+   "background_is_colour": true,
+   "whitespace": 0.866,
+   "accent_coverage": 0.0395,
+   "ink_coverage": 0.0946,
+   "accent_hue_families": 2,
+   "palette": [
+    [
+     "2A42D2",
+     0.8611
+    ],
+    [
+     "F6F6EA",
+     0.0768
+    ],
+    [
+     "102DE4E",
+     0.0214
+    ],
+    [
+     "727ED2",
+     0.0066
+    ],
+    [
+     "AEBADE",
+     0.0065
+    ],
+    [
+     "425AD2",
+     0.0046
+    ],
+    [
+     "2A4ED2",
+     0.0023
+    ],
+    [
+     "364ED2",
+     0.002
+    ]
+   ],
+   "centre_of_mass": [
+    0.286,
+    0.433
+   ],
+   "lr_balance": 0.861,
+   "tb_balance": 0.664,
+   "type": {
+    "words": 83,
+    "body_size_pt": 14.0,
+    "display_size_pt": 129.0,
+    "scale_ratio": 9.21,
+    "distinct_sizes": 6,
+    "families": [
+     "BigShouldersDisplay",
+     "Caveat",
+     "FamiljenGrotesk"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 4,
+    "shared_axes": 2,
+    "lines_on_shared_axes": 0.86,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.069,
+     "bottom": 0.056
+    },
+    "text_area": 0.285
+   }
+  },
+  {
+   "page": 4,
+   "background": "2A42D2",
+   "background_luminance": 0.277,
+   "background_is_colour": true,
+   "whitespace": 0.769,
+   "accent_coverage": 0.0635,
+   "ink_coverage": 0.1675,
+   "accent_hue_families": 2,
+   "palette": [
+    [
+     "2A42D2",
+     0.7637
+    ],
+    [
+     "F6F6EA",
+     0.1327
+    ],
+    [
+     "102DE4E",
+     0.0319
+    ],
+    [
+     "1E36AE",
+     0.0077
+    ],
+    [
+     "425AD2",
+     0.0072
+    ],
+    [
+     "AEBADE",
+     0.0058
+    ],
+    [
+     "727ED2",
+     0.0045
+    ],
+    [
+     "F6F6F6",
+     0.0036
+    ]
+   ],
+   "centre_of_mass": [
+    0.523,
+    0.464
+   ],
+   "lr_balance": 0.401,
+   "tb_balance": 0.604,
+   "type": {
+    "words": 193,
+    "body_size_pt": 14.0,
+    "display_size_pt": 88.5,
+    "scale_ratio": 6.32,
+    "distinct_sizes": 7,
+    "families": [
+     "BigShouldersDisplay",
+     "Caveat",
+     "FamiljenGrotesk"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 12,
+    "shared_axes": 7,
+    "lines_on_shared_axes": 0.84,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.069,
+     "bottom": 0.056
+    },
+    "text_area": 0.214
+   }
+  },
+  {
+   "page": 5,
+   "background": "2A42D2",
+   "background_luminance": 0.277,
+   "background_is_colour": true,
+   "whitespace": 0.781,
+   "accent_coverage": 0.0572,
+   "ink_coverage": 0.1622,
+   "accent_hue_families": 2,
+   "palette": [
+    [
+     "2A42D2",
+     0.7738
+    ],
+    [
+     "F6F6EA",
+     0.1209
+    ],
+    [
+     "102DE4E",
+     0.0198
+    ],
+    [
+     "1E36AE",
+     0.0101
+    ],
+    [
+     "425AD2",
+     0.0064
+    ],
+    [
+     "727ED2",
+     0.0062
+    ],
+    [
+     "AEBADE",
+     0.0054
+    ],
+    [
+     "F6F6F6",
+     0.0046
+    ]
+   ],
+   "centre_of_mass": [
+    0.556,
+    0.467
+   ],
+   "lr_balance": 0.365,
+   "tb_balance": 0.522,
+   "type": {
+    "words": 199,
+    "body_size_pt": 13.5,
+    "display_size_pt": 68.5,
+    "scale_ratio": 5.07,
+    "distinct_sizes": 8,
+    "families": [
+     "BigShouldersDisplay",
+     "Caveat",
+     "FamiljenGrotesk"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 14,
+    "shared_axes": 7,
+    "lines_on_shared_axes": 0.79,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.069,
+     "bottom": 0.056
+    },
+    "text_area": 0.148
+   }
+  },
+  {
+   "page": 6,
+   "background": "2A42D2",
+   "background_luminance": 0.277,
+   "background_is_colour": true,
+   "whitespace": 0.652,
+   "accent_coverage": 0.0644,
+   "ink_coverage": 0.2831,
+   "accent_hue_families": 2,
+   "palette": [
+    [
+     "2A42D2",
+     0.6487
+    ],
+    [
+     "F6F6EA",
+     0.2433
+    ],
+    [
+     "102DE4E",
+     0.0285
+    ],
+    [
+     "1E36AE",
+     0.0188
+    ],
+    [
+     "F6F6F6",
+     0.0067
+    ],
+    [
+     "A2AEEA",
+     0.0053
+    ],
+    [
+     "425AD2",
+     0.0049
+    ],
+    [
+     "727ED2",
+     0.0037
+    ]
+   ],
+   "centre_of_mass": [
+    0.473,
+    0.563
+   ],
+   "lr_balance": 0.555,
+   "tb_balance": 0.359,
+   "type": {
+    "words": 115,
+    "body_size_pt": 20.0,
+    "display_size_pt": 80.0,
+    "scale_ratio": 4.0,
+    "distinct_sizes": 6,
+    "families": [
+     "BigShouldersDisplay",
+     "Caveat",
+     "FamiljenGrotesk"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 6,
+    "shared_axes": 4,
+    "lines_on_shared_axes": 0.87,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.069,
+     "bottom": 0.056
+    },
+    "text_area": 0.18
+   }
+  },
+  {
+   "page": 7,
+   "background": "2A42D2",
+   "background_luminance": 0.277,
+   "background_is_colour": true,
+   "whitespace": 0.515,
+   "accent_coverage": 0.0665,
+   "ink_coverage": 0.4185,
+   "accent_hue_families": 2,
+   "palette": [
+    [
+     "2A42D2",
+     0.5127
+    ],
+    [
+     "F6F6EA",
+     0.3704
+    ],
+    [
+     "102DE4E",
+     0.0427
+    ],
+    [
+     "D2C6BA",
+     0.011
+    ],
+    [
+     "1E36AE",
+     0.011
+    ],
+    [
+     "425AD2",
+     0.0046
+    ],
+    [
+     "727ED2",
+     0.0041
+    ],
+    [
+     "AEA2A2",
+     0.003
+    ]
+   ],
+   "centre_of_mass": [
+    0.488,
+    0.568
+   ],
+   "lr_balance": 0.52,
+   "tb_balance": 0.347,
+   "type": {
+    "words": 123,
+    "body_size_pt": 12.5,
+    "display_size_pt": 68.5,
+    "scale_ratio": 5.48,
+    "distinct_sizes": 7,
+    "families": [
+     "BigShouldersDisplay",
+     "Caveat",
+     "FamiljenGrotesk"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 7,
+    "shared_axes": 5,
+    "lines_on_shared_axes": 0.92,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.069,
+     "bottom": 0.056
+    },
+    "text_area": 0.163
+   }
+  },
+  {
+   "page": 8,
+   "background": "2A42D2",
+   "background_luminance": 0.277,
+   "background_is_colour": true,
+   "whitespace": 0.881,
+   "accent_coverage": 0.0256,
+   "ink_coverage": 0.0938,
+   "accent_hue_families": 2,
+   "palette": [
+    [
+     "2A42D2",
+     0.8761
+    ],
+    [
+     "F6F6EA",
+     0.0827
+    ],
+    [
+     "727ED2",
+     0.0109
+    ],
+    [
+     "425AD2",
+     0.0064
+    ],
+    [
+     "AEBADE",
+     0.0043
+    ],
+    [
+     "2A4ED2",
+     0.0027
+    ],
+    [
+     "102DE4E",
+     0.0023
+    ],
+    [
+     "4E66D2",
+     0.0019
+    ]
+   ],
+   "centre_of_mass": [
+    0.321,
+    0.413
+   ],
+   "lr_balance": 0.747,
+   "tb_balance": 0.646,
+   "type": {
+    "words": 73,
+    "body_size_pt": 14.0,
+    "display_size_pt": 120.5,
+    "scale_ratio": 8.61,
+    "distinct_sizes": 6,
+    "families": [
+     "BigShouldersDisplay",
+     "Caveat",
+     "FamiljenGrotesk"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 5,
+    "shared_axes": 3,
+    "lines_on_shared_axes": 0.88,
+    "margins": {
+     "left": 0.049,
+     "right": 0.049,
+     "top": 0.069,
+     "bottom": 0.056
+    },
+    "text_area": 0.216
+   }
+  },
+  {
+   "page": 9,
+   "background": "2A42D2",
+   "background_luminance": 0.277,
+   "background_is_colour": true,
+   "whitespace": 0.786,
+   "accent_coverage": 0.0197,
+   "ink_coverage": 0.1941,
+   "accent_hue_families": 2,
+   "palette": [
+    [
+     "2A42D2",
+     0.7837
+    ],
+    [
+     "F6F6EA",
+     0.1846
+    ],
+    [
+     "425AD2",
+     0.0066
+    ],
+    [
+     "102DE4E",
+     0.005
+    ],
+    [
+     "AEBADE",
+     0.0043
+    ],
+    [
+     "727ED2",
+     0.0042
+    ],
+    [
+     "2A4ED2",
+     0.0011
+    ],
+    [
+     "364ED2",
+     0.0009
+    ]
+   ],
+   "centre_of_mass": [
+    0.31,
+    0.364
+   ],
+   "lr_balance": 0.845,
+   "tb_balance": 0.713,
+   "type": {
+    "words": 20,
+    "body_size_pt": 15.0,
+    "display_size_pt": 255.0,
+    "scale_ratio": 17.0,
+    "distinct_sizes": 5,
+    "families": [
+     "BigShouldersDisplay",
+     "FamiljenGrotesk"
+    ],
+    "display_uppercase_share": 1.0,
+    "alignment_axes": 6,
+    "shared_axes": 2,
+    "lines_on_shared_axes": 0.5,
+    "margins": {
+     "left": 0.038,
+     "right": 0.049,
+     "top": -0.028,
+     "bottom": 0.056
+    },
+    "text_area": 0.419
+   }
+  }
+ ],
+ "summary": {
+  "pages": 9,
+  "whitespace": [
+   0.515,
+   0.769,
+   0.881
+  ],
+  "accent_coverage": [
+   0.02,
+   0.057,
+   0.09
+  ],
+  "ink_coverage": [
+   0.094,
+   0.194,
+   0.418
+  ],
+  "background": "2A42D2",
+  "background_is_colour": true,
+  "accent_hue_families": [
+   2,
+   2,
+   2
+  ],
+  "lr_balance": [
+   0.194,
+   0.555,
+   0.861
+  ],
+  "scale_ratio": [
+   4.0,
+   6.32,
+   17.0
+  ],
+  "distinct_sizes": [
+   5,
+   6,
+   8
+  ],
+  "families": [
+   "BigShouldersDisplay",
+   "Caveat",
+   "FamiljenGrotesk"
+  ],
+  "display_uppercase_share": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "words": [
+   20,
+   115,
+   222
+  ],
+  "alignment_axes": [
+   4,
+   6,
+   14
+  ],
+  "lines_on_shared_axes": [
+   0.5,
+   0.84,
+   0.92
+  ],
+  "margin_left": [
+   0.038,
+   0.049,
+   0.049
+  ],
+  "margin_top": [
+   -0.028,
+   0.069,
+   0.072
+  ],
+  "margin_bottom": [
+   0.056,
+   0.056,
+   0.152
+  ],
+  "text_area": [
+   0.148,
+   0.214,
+   0.477
+  ]
+ }
+}

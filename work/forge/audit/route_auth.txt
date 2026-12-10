@@ -1,0 +1,12 @@
+analysis.py            routes= 3 jwt= 3
+chat.py                routes= 1 jwt= 1
+code.py                routes= 3 jwt= 3
+conversations.py       routes= 8 jwt= 8
+dependencies.py        routes= 3 jwt= 3
+git.py                 routes= 1 jwt= 1
+index.py               routes= 4 jwt= 4
+memory.py              routes=14 jwt=14
+metrics.py             routes= 1 jwt= 0
+projects.py            routes= 5 jwt= 5
+TOTAL 43 with per-route JWT: 42
+unauthenticated: ['GET metrics.py:/metrics']

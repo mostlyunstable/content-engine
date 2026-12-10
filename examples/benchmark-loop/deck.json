@@ -1,0 +1,393 @@
+{
+  "meta": {
+    "title": "Loop Engineering: who takes the next turn",
+    "org": "Field Notes\nOn Agents",
+    "byline": "An explainer on\nautomated agent loops",
+    "theme": "pixel-brutalist"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "Loop\nEngineering",
+      "highlight": "Loop",
+      "tag": "an explainer",
+      "subtitle": "What changes when an agent's next message comes from a system you built.",
+      "notes": "Concept explainer. No project metrics are claimed; every number in the deck is a labelled example."
+    },
+    {
+      "layout": "split",
+      "section": "Still typing",
+      "title": "Every retry\nruns through\nyou.",
+      "highlight": "you.",
+      "body": "A normal agent session is a relay. The agent edits, a test fails, you paste the trace back, it edits again. The model does the work; you run the control flow: when to retry, what to paste, when it's finished. Close the tab and all of that stops.",
+      "annotation": "every yellow line is you",
+      "figure": {
+        "type": "chat",
+        "title": "agent · one session",
+        "caption": "fig. 01: an illustrative session",
+        "messages": [
+          {
+            "who": "you",
+            "text": "Checkout test is red again."
+          },
+          {
+            "who": "agent",
+            "text": "Fixed the rounding in cart_total(). Re-run?"
+          },
+          {
+            "who": "you",
+            "text": "Still red. Here's the trace."
+          },
+          {
+            "who": "agent",
+            "text": "Missed the currency branch. Patched."
+          },
+          {
+            "who": "you",
+            "text": "Green. Lint now fails on the same file."
+          },
+          {
+            "who": "agent",
+            "text": "Reformatted. Anything else?"
+          }
+        ]
+      },
+      "kicker": "Between turns, the loop runs at your typing speed."
+    },
+    {
+      "layout": "triad",
+      "section": "The third shift",
+      "items": [
+        {
+          "word": "Prompt.",
+          "note": "“Which words?”",
+          "sub": "You tune one instruction."
+        },
+        {
+          "word": "Context.",
+          "note": "“What should it read?”",
+          "sub": "You assemble the window."
+        },
+        {
+          "word": "Loop.",
+          "note": "“Who sends the next turn?”",
+          "sub": "A process you wrote."
+        }
+      ],
+      "body": "Each shift moves your work up a level. A prompt improves one turn; context improves what the model sees on that turn. Loop engineering decides who takes the next turn, with what evidence, and when to stop. The lower layers stay: a loop built on a vague prompt just fails faster.",
+      "kicker": "Each layer wraps the one before; none of them goes away."
+    },
+    {
+      "layout": "split",
+      "section": "The definition",
+      "title": "A goal,\na check and\nan exit.",
+      "highlight": "an exit.",
+      "body": "State the goal once, as something a machine can test. The agent acts, a separate check reads the result, the plan updates, and it goes again. It ends when the check passes, or when the budget is spent, which is also an answer.",
+      "contrast": [
+        {
+          "tag": "Never ends",
+          "text": "“make checkout faster”",
+          "strike": true
+        },
+        {
+          "tag": "Ends",
+          "text": "“p95 under 300 ms in the load test”",
+          "emphasis": true
+        }
+      ],
+      "figure": {
+        "type": "cycle",
+        "nodes": [
+          {
+            "label": "Goal",
+            "text": "a test that can pass"
+          },
+          {
+            "label": "Act",
+            "text": "edit, run, call tools"
+          },
+          {
+            "label": "Check",
+            "text": "tests and a second reader"
+          },
+          {
+            "label": "Adjust",
+            "text": "re-plan from the evidence"
+          }
+        ],
+        "center": {
+          "label": "Exit when",
+          "text": "the check passes, or 8 tries are spent"
+        },
+        "center_w": 318
+      },
+      "kicker": "If nothing can say done, nothing will.",
+      "notes": "The 300 ms target and the 8-try budget are examples of testable criteria, not measurements.",
+      "facts": [
+        "X1",
+        "X2"
+      ]
+    },
+    {
+      "layout": "split",
+      "section": "Anatomy",
+      "title": "Six parts.\nOnly one\nremembers.",
+      "highlight": "remembers.",
+      "body": "A runner starts on a schedule or a webhook. Maker and checker share one isolated worktree: one writes the change, the other runs the tests and reads it against the repo's conventions. Only the checker's verdict is written to the state file. Approved work goes out through connectors.",
+      "figure": {
+        "type": "diagram",
+        "cols": 4,
+        "rows": 3,
+        "col_widths": [
+          1.0,
+          0.8,
+          0.8,
+          1.0
+        ],
+        "node_h": 140,
+        "nodes": [
+          {
+            "id": "trigger",
+            "label": "Runner",
+            "icon": "clock",
+            "text": "schedule or webhook starts it",
+            "col": 0,
+            "row": 1
+          },
+          {
+            "id": "rules",
+            "label": "Conventions",
+            "icon": "book",
+            "text": "how this repo works",
+            "col": 1,
+            "row": 0,
+            "colspan": 2
+          },
+          {
+            "id": "maker",
+            "label": "Maker",
+            "icon": "pencil",
+            "text": "writes the change",
+            "col": 1,
+            "row": 1,
+            "colspan": 2
+          },
+          {
+            "id": "checker",
+            "label": "Checker",
+            "icon": "check",
+            "text": "tries to reject it",
+            "col": 1,
+            "row": 2,
+            "colspan": 2
+          },
+          {
+            "id": "state",
+            "label": "State file",
+            "icon": "file",
+            "text": "done, failed, next",
+            "col": 3,
+            "row": 2,
+            "emphasis": true
+          },
+          {
+            "id": "tools",
+            "label": "Connectors",
+            "icon": "plug",
+            "text": "CI, tracker, chat",
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "groups": [
+          {
+            "id": "wt",
+            "label": "Worktree · isolated branch",
+            "icon": "branch",
+            "members": [
+              "maker",
+              "checker"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "trigger",
+            "to": "maker",
+            "label": "starts"
+          },
+          {
+            "from": "rules",
+            "to": "wt",
+            "label": "loaded first"
+          },
+          {
+            "from": "maker",
+            "to": "checker",
+            "label": "diff"
+          },
+          {
+            "from": "checker",
+            "to": "maker",
+            "label": "rejects"
+          },
+          {
+            "from": "checker",
+            "to": "state",
+            "label": "verdict"
+          },
+          {
+            "from": "state",
+            "to": "tools",
+            "label": "if approved"
+          },
+          {
+            "from": "state",
+            "to": "trigger",
+            "label": "read at the next start",
+            "via": "bottom"
+          }
+        ]
+      },
+      "kicker": "The checker writes to memory. The maker never does.",
+      "figure_region": [
+        690,
+        160,
+        1150,
+        750
+      ],
+      "facts": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "layout": "full",
+      "section": "One night",
+      "title": "One night,\neight steps.",
+      "body": "A plausible nightly run. Cron starts it; every later step consumes what the previous one left behind: a state file, a branch, a diff, a verdict.",
+      "figure": {
+        "type": "process",
+        "steps": [
+          {
+            "label": "Schedule",
+            "text": "02:00, cron fires"
+          },
+          {
+            "label": "Read state",
+            "text": "open items from last night"
+          },
+          {
+            "label": "Triage",
+            "text": "new CI failures and issues"
+          },
+          {
+            "label": "Worktree",
+            "text": "one branch per finding"
+          },
+          {
+            "label": "Maker",
+            "text": "drafts the fix"
+          },
+          {
+            "label": "Checker",
+            "text": "tests and conventions"
+          },
+          {
+            "label": "Runner",
+            "text": "approved: PR opened, ticket linked"
+          },
+          {
+            "label": "Morning review",
+            "text": "open PRs and abandoned items",
+            "emphasis": true
+          }
+        ],
+        "loops": [
+          [
+            6,
+            5,
+            "rejects, within budget"
+          ]
+        ]
+      },
+      "kicker": "A person enters at step eight, and still decides.",
+      "notes": "Illustrative schedule; 02:00 is an example.",
+      "facts": [
+        "X3"
+      ]
+    },
+    {
+      "layout": "full",
+      "section": "What it won't do",
+      "title": "A green check is\nstill only a claim.",
+      "highlight": "a claim.",
+      "body": "Automation moves the effort; the accountability stays where it was. Some of these risks grow as the loop gets better, because a reliable loop gets trusted before it gets checked.",
+      "figure": {
+        "type": "table",
+        "columns": [
+          "Risk",
+          "How it shows up",
+          "Your countermeasure"
+        ],
+        "widths": [
+          0.205,
+          0.41,
+          0.385
+        ],
+        "hand_col": 2,
+        "rows": [
+          [
+            "Correlated review",
+            "The checker shares the maker's blind spots.",
+            "a different model, or real tests"
+          ],
+          [
+            "Comprehension debt",
+            "Merged code nobody on the team has read.",
+            "read what you'd debug at 3 a.m."
+          ],
+          [
+            "Lost intent",
+            "The reason for a change dies with the session.",
+            "write decisions into the repo"
+          ],
+          [
+            "Silent drift",
+            "Each fix is fine; the direction isn't.",
+            "read a week of diffs together"
+          ],
+          [
+            "Runaway cost",
+            "Retries multiply across every finding.",
+            "cap attempts, stop when stuck"
+          ]
+        ]
+      },
+      "kicker": "Delegate the typing. Keep the verdict.",
+      "facts": [
+        "X4"
+      ]
+    },
+    {
+      "layout": "steps",
+      "section": "Where to start",
+      "title": "Add the\nschedule\nlast.",
+      "highlight": "last.",
+      "body": "A schedule repeats whatever the loop already does, mistakes included. Make one supervised run dependable before you leave it alone.",
+      "items": [
+        "A state file every run reads and writes",
+        "Written conventions for this repo",
+        "A checker that is allowed to say no",
+        "A budget: attempts, time and tokens",
+        "Only then, the schedule"
+      ],
+      "kicker": "Build the clock last: it multiplies whatever is already there."
+    },
+    {
+      "layout": "closing",
+      "title": "Thank\nyou.",
+      "cta": "Write the loop once, then stop being it."
+    }
+  ]
+}
